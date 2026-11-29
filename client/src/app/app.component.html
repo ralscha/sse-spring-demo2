@@ -1,11 +1,12 @@
 <main>
   <section>
     <h1>Live server events</h1>
-    <p class="status">Connection: {{ connectionState() }}</p>
+    <p class="status">Connection: {{ connectionState() }} · Reconnections: {{ reconnections() }}</p>
   </section>
 
   <section class="panel">
     <h2>Progress</h2>
+    <button type="button" (click)="togglePause()">{{ paused() ? 'Resume progress' : 'Pause progress' }}</button>
     @if (progress(); as currentProgress) {
       <progress max="100" [value]="currentProgress.percentage"></progress>
       <p>{{ currentProgress.status }} - {{ currentProgress.percentage | number: '1.0-1' }}%</p>
